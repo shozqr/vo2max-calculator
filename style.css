@@ -1,0 +1,35 @@
+/* Basit modern tema */
+body { background-color: #f5f7fb; }
+.card { border: none; border-radius: 14px; }
+.card-header { border-top-left-radius: 14px !important; border-top-right-radius: 14px !important; }
+.result-card { background:#f9fbff; border:1px solid #e6ecf5; padding:12px; border-radius:10px; }
+.result-card.highlight { background:#fff7e6; border-color:#ffe8b5; }
+.result-input { background:#fff; }
+.final-result { font-size:1.25rem; font-weight:700; }
+.fitness-badge { display:inline-block; padding:8px 16px; border-radius:999px; background:#e9ecef; font-weight:600; }
+
+/* Fitness renkleri */
+.fitness-very-poor { background:#ffe3e3 !important; color:#b00020; }
+.fitness-poor { background:#ffe9cc !important; color:#9a4b00; }
+.fitness-fair { background:#fff3bf !important; color:#8a6d3b; }
+.fitness-good { background:#d3f9d8 !important; color:#2b8a3e; }
+.fitness-excellent { background:#c5f6fa !important; color:#0b7285; }
+.fitness-superior { background:#eebefa !important; color:#862e9c; }
+
+/* Animasyonlar */
+.fade-in { animation: fadeIn .6s ease-in-out; }
+.pulse { animation: pulse 1.2s ease-in-out 1; }
+@keyframes fadeIn { from {opacity:0; transform: translateY(6px);} to {opacity:1; transform: translateY(0);} }
+@keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.04);} 100%{transform:scale(1);} }
+
+/* Nomogram ve Canvas üst üste bindirme */
+#nomogramContainer { position: relative; display: inline-block; line-height: 0; }
+#nomogramContainer #nomogramImage { display: block; position: relative; z-index: 1; }
+#nomogramCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; pointer-events: none; z-index: 2; }
+
+/* Form doğrulama geliştirmeleri */
+.is-invalid { border-color: #dc3545 !important; box-shadow: 0 0 0 .15rem rgba(220,53,69,.1); }
+.invalid-feedback { display:block; }
+
+/* Buton disabled görünümü daha net olsun */
+button[disabled] { cursor: not-allowed; opacity: .65; }

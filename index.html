@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VO2 Max Hesaplayıcı</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container-fluid py-3">
+    <div class="row g-4">
+      <!-- Sol Kolon: Form + Sonuçlar -->
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-lg mb-4">
+          <div class="card-header bg-primary text-white text-center">
+            <h2 class="mb-1"><i class="fas fa-heartbeat"></i> VO2 Max Hesaplayıcı</h2>
+            <p class="mb-0">Åstrand-Ryhming Cycle Ergometer Test</p>
+          </div>
+          <div class="card-body">
+            <form id="vo2Form" novalidate>
+              <div class="row">
+                <div class="col-12 mb-3">
+                  <label for="gender" class="form-label">Cinsiyet</label>
+                  <select id="gender" class="form-select" required>
+                    <option value="">Seçiniz</option>
+                    <option value="female">Kadın</option>
+                    <option value="male">Erkek</option>
+                  </select>
+                  <div class="invalid-feedback" id="genderFeedback"></div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                  <label for="age" class="form-label">Yaş</label>
+                  <input type="number" id="age" class="form-control" min="15" max="100" required />
+                  <div class="invalid-feedback" id="ageFeedback"></div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                  <label for="weight" class="form-label">Kilo</label>
+                  <input type="number" id="weight" class="form-control" step="0.1" min="30" max="200" required />
+                  <div class="invalid-feedback" id="weightFeedback"></div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                  <label for="weightUnit" class="form-label">Kilo Birimi</label>
+                  <select id="weightUnit" class="form-select">
+                    <option value="kg">kg</option>
+                    <option value="lbs">lbs</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                  <label for="heartRate" class="form-label">Nabız (bpm)</label>
+                  <input type="number" id="heartRate" class="form-control" min="100" max="200" required />
+                  <div class="form-text" id="hrRange">Aralık cinsiyete göre güncellenecek</div>
+                  <div class="invalid-feedback" id="heartRateFeedback"></div>
+                </div>
+                <div class="col-12 mb-3">
+                  <label for="workLoad" class="form-label">Yük (kgm/dak)</label>
+                  <input type="number" id="workLoad" class="form-control" min="300" max="1500" required />
+                  <div class="form-text" id="wlRange">Aralık cinsiyete göre güncellenecek</div>
+                  <div class="invalid-feedback" id="workLoadFeedback"></div>
+                </div>
+              </div>
+              <div class="d-grid gap-2">
+                <button class="btn btn-primary btn-lg" type="submit">
+                  <i class="fas fa-calculator"></i> Hesapla
+                </button>
+                <button class="btn btn-outline-secondary" type="button" id="resetBtn">
+                  <i class="fas fa-eraser"></i> Temizle
+                </button>
+              </div>
+            </form>
+            <div id="loading" class="text-center mt-3" style="display:none;">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Hesaplanıyor...</span>
+              </div>
+            </div>
+            <div id="errorAlert" class="alert alert-danger mt-3" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- Sonuçlar -->
+        <div class="card shadow-lg mb-4">
+          <div class="card-header bg-success text-white text-center">
+            <h3 class="mb-0"><i class="fas fa-chart-line"></i> Sonuçlar</h3>
+          </div>
+          <div class="card-body">
+            <div id="results" style="display:none;">
+              <div class="row">
+                <div class="col-12 col-md-6 mb-3">
+                  <div class="result-card">
+                    <label class="form-label fw-bold">Tahmini Ham VO2 (L/dk)</label>
+                    <input id="rawVO2" class="form-control result-input" readonly />
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                  <div class="result-card">
+                    <label class="form-label fw-bold">Yuvarlanmış VO2 (L/dk)</label>
+                    <input id="estimatedVO2" class="form-control result-input" readonly />
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                  <div class="result-card">
+                    <label class="form-label fw-bold">Düzeltme Katsayısı</label>
+                    <input id="correctionFactor" class="form-control result-input" readonly />
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                  <div class="result-card">
+                    <label class="form-label fw-bold">Düzeltilmiş VO2 (L/dk)</label>
+                    <input id="correctedVO2" class="form-control result-input" readonly />
+                  </div>
+                </div>
+                <div class="col-12 mb-3">
+                  <div class="result-card highlight">
+                    <label class="form-label fw-bold">Nihai VO2 Max (ml/kg/dk)</label>
+                    <input id="finalVO2Max" class="form-control result-input final-result" readonly />
+                  </div>
+                </div>
+                <div class="col-12 mb-3">
+                  <div class="fitness-level-card text-center">
+                    <h5 class="mb-2">Kondisyon Seviyesi</h5>
+                    <div class="fitness-badge" id="fitnessLevel"><span id="fitnessText">-</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="noResults" class="text-center text-muted">
+              <i class="fas fa-chart-bar fa-3x mb-3"></i>
+              <h5>Verileri girip Hesapla'ya basınız</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağ Kolon: Åstrand-Ryhming Nomogram -->
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-lg mb-4">
+          <div class="card-header bg-info text-white text-center">
+            <h5 class="mb-0"><i class="fas fa-chart-area"></i> Åstrand-Ryhming Nomogram</h5>
+          </div>
+          <div class="card-body text-center">
+            <div id="nomogramContainer">
+              <img id="nomogramImage" src="astrand.png" alt="Åstrand-Ryhming Nomogram" class="img-fluid" style="max-height: 520px; width:auto; height:auto;" />
+              <canvas id="nomogramCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white text-center py-3 mt-4">
+    <div class="container">
+      <p class="mb-0">&copy; 2025 VO2 Max Hesaplayıcı - Åstrand-Ryhming Protokolü</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
